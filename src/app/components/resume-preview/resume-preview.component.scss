@@ -5,7 +5,8 @@
   background: var(--bg-700);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
   box-shadow: var(--shadow-md);
   transition: border-color var(--transition-base);
 
@@ -15,7 +16,9 @@
 .resume-document {
   background: #fff;
   min-height: 1000px;
-  width: 100%;
+  width: 794px;
+  min-width: 794px;
+  max-width: 794px;
   position: relative;
   font-family: 'Inter', Arial, sans-serif;
   font-size: 11px;

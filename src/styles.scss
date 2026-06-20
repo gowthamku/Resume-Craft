@@ -227,20 +227,22 @@ h1, h2, h3, h4, h5, h6 {
 
   .builder-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px;
     align-items: start;
 
     @media (max-width: 1024px) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   .form-panel {
-    // Form takes natural height
+    min-width: 0;
   }
 
   .preview-panel {
+    min-width: 0;
+
     .preview-sticky {
       position: sticky;
       top: 24px;
