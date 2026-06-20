@@ -1,59 +1,47 @@
-# ResumeCraft
+# Resume-Craft — Deployment Guide
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.3.
+## Deploy to Vercel (Free)
 
-## Development server
-
-To start a local development server, run:
-
+### Step 1: Push to GitHub
 ```bash
-ng serve
+git add .
+git commit -m "feat: Complete resume builder with 3 templates and PDF export"
+git remote add origin https://github.com/YOUR_USERNAME/resume-craft.git
+git push -u origin main
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Step 2: Deploy to Vercel
+1. Go to [vercel.com](https://vercel.com) and sign in with GitHub
+2. Click **New Project** → Import your `resume-craft` repo
+3. Configure build settings:
+   - **Framework Preset**: Angular
+   - **Build Command**: `npx ng build --configuration=production`
+   - **Output Directory**: `dist/resume-craft/browser`
+4. Click **Deploy**
 
-## Code scaffolding
+The `vercel.json` file already handles Angular routing rewrites.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Step 3: Custom Domain (optional)
+Vercel provides a free `.vercel.app` domain automatically.
 
+---
+
+## Local Development
 ```bash
-ng generate component component-name
+npm start        # Start dev server at http://localhost:4200
+npm run build    # Production build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Features
+- ✅ Multi-step form (Personal, Experience, Education, Skills, Projects, Certifications)
+- ✅ Live resume preview with real-time updates
+- ✅ 3 resume templates (Modern, Classic, Minimal)
+- ✅ 8 accent color options
+- ✅ PDF export (jsPDF + html2canvas)
+- ✅ Local storage persistence
+- ✅ "Built for Digital Heroes" button
+- ✅ Author: kummari Gowtham Kumar | kummarigowthamkumar@gmail.com
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Built with Angular 22, deployed on Vercel (free).
