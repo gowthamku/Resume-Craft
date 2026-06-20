@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ResumeService } from '../../services/resume.service';
 
 @Component({
   selector: 'app-header',
@@ -21,8 +22,8 @@ import { CommonModule } from '@angular/common';
         </a>
 
         <nav class="nav">
-          <a href="#builder" class="nav-link">Builder</a>
-          <a href="#templates" class="nav-link">Templates</a>
+          <a href="#builder" class="nav-link" (click)="goToBuilder($event)">Builder</a>
+          <a href="#templates" class="nav-link" (click)="goToTemplates($event)">Templates</a>
           <a href="https://digitalheroesco.com" target="_blank" class="nav-cta">
             Built for Digital Heroes
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -132,4 +133,24 @@ import { CommonModule } from '@angular/common';
     }
   `]
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  private resumeService = inject(ResumeService);
+
+  goToBuilder(event: Event) {
+    event.preventDefault();
+    const element = document.getElementById('builder');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  goToTemplates(event: Event) {
+    event.preventDefault();
+    const element = document.getElementById('builder');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    // Set step to Settings (index 6) where templates are configured
+    this.resumeService.currentStep.set(6);
+  }
+}

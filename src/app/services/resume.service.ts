@@ -8,6 +8,7 @@ export class ResumeService {
   private readonly STORAGE_KEY = 'resume-craft-data';
 
   resumeData = signal<ResumeData>(this.loadFromStorage());
+  currentStep = signal<number>(0);
 
   updatePersonalInfo(info: Partial<ResumeData['personalInfo']>) {
     this.resumeData.update(data => ({

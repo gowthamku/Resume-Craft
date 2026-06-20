@@ -500,7 +500,7 @@ export class ResumeFormComponent implements OnInit, OnDestroy {
   private resumeService = inject(ResumeService);
   private sub: Subscription = new Subscription();
 
-  currentStep = signal(0);
+  currentStep = this.resumeService.currentStep;
 
   steps: FormStep[] = [
     { id: 'personal', label: 'Personal', icon: '👤' },
